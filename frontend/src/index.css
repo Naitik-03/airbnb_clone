@@ -1,0 +1,52 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply text-airbnb-dark font-sans bg-white antialiased;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* Custom scrollbar hiding for horizontal category tabs */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Airbnb-style Map Price Badge Marker */
+.airbnb-price-pin {
+  background: white;
+  border-radius: 28px;
+  padding: 6px 10px;
+  font-weight: 700;
+  font-size: 13px;
+  color: #222222;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.18), 0 0 1px rgba(0,0,0,0.2);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.airbnb-price-pin:hover {
+  transform: scale(1.1);
+  z-index: 1000 !important;
+  background-color: #f7f7f7;
+}
+
+.airbnb-price-pin.selected {
+  background-color: #222222;
+  color: white;
+  transform: scale(1.1);
+  z-index: 1000 !important;
+}
